@@ -178,7 +178,10 @@ export function Subcontracting({ onNext, onBack }: SubcontractingProps) {
           Optional — leave empty if this project has no subcontracting. Add each subcontract
           as its own item, same as Other Direct Costs.
         </p>
-        <button className="btn btn--primary" onClick={openAdd}>+ Add Item</button>
+        {/* While the list is empty the empty-state card carries the single Add button. */}
+        {(items.length > 0) && (
+          <button className="btn btn--primary" onClick={openAdd}>+ Add Item</button>
+        )}
       </div>
       <div className="item-list">
         {items.length === 0 ? (

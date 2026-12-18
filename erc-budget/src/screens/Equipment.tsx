@@ -217,7 +217,10 @@ export function Equipment({ onNext, onBack }: EquipmentProps) {
         <p className="screen-description">
           Add equipment items. Depreciation is calculated automatically using the EU formula.
         </p>
-        <button className="btn btn--primary" onClick={openAdd}>+ Add Item</button>
+        {/* While the list is empty the empty-state card carries the single Add button. */}
+        {(items.length > 0) && (
+          <button className="btn btn--primary" onClick={openAdd}>+ Add Item</button>
+        )}
       </div>
       <div className="item-list">
         {items.length === 0 ? (

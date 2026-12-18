@@ -187,7 +187,10 @@ export function OtherCosts({ onNext, onBack }: OtherCostsProps) {
         <p className="screen-description">
           Publication fees, lab consumables, software licenses, and other direct costs.
         </p>
-        <button className="btn btn--primary" onClick={openAdd}>+ Add Item</button>
+        {/* While the list is empty the empty-state card carries the single Add button. */}
+        {(regularItems.length > 0 || hasCfsItem) && (
+          <button className="btn btn--primary" onClick={openAdd}>+ Add Item</button>
+        )}
       </div>
 
       {summary?.cfs_prompt_required && (

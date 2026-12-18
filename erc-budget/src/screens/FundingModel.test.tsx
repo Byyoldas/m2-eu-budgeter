@@ -142,7 +142,7 @@ describe('Wizard steps — funding model', () => {
 
 describe('Cost items — Work Package selection', () => {
   const fillAndSubmitItem = () => {
-    fireEvent.click(screen.getAllByText('+ Add Item')[0]);
+    fireEvent.click(screen.getByText('+ Add First Item'));
     fireEvent.change(screen.getByLabelText(/Item Name/), { target: { value: 'Lab consumables' } });
     fireEvent.change(screen.getByLabelText(/Amount/), { target: { value: '1500' } });
   };
@@ -176,7 +176,7 @@ describe('Personnel — salary currency', () => {
   it('defaults to TRY and labels the salary field accordingly', () => {
     useProjectStore.setState({ projectConfig: makeConfig() });
     render(<Personnel onNext={vi.fn()} onBack={vi.fn()} />);
-    fireEvent.click(screen.getByText('+ Add Role'));
+    fireEvent.click(screen.getByText('+ Add First Role'));
 
     expect(screen.getByRole('radio', { name: /TRY/ }).getAttribute('aria-checked')).toBe('true');
     expect(screen.getByLabelText('Current Monthly Salary (TRY)')).toBeTruthy();
@@ -189,7 +189,7 @@ describe('Personnel — salary currency', () => {
     });
     vi.mocked(commands.addPersonnelRole).mockResolvedValue({} as BudgetSummaryDto);
     render(<Personnel onNext={vi.fn()} onBack={vi.fn()} />);
-    fireEvent.click(screen.getByText('+ Add Role'));
+    fireEvent.click(screen.getByText('+ Add First Role'));
 
     fireEvent.click(screen.getByRole('radio', { name: /EUR/ }));
     expect(screen.getByLabelText('Current Monthly Salary (EUR)')).toBeTruthy();
@@ -220,7 +220,7 @@ describe('Personnel — salary currency', () => {
       wp_breakdown: [{ work_package_id: 1, amount_eur: '12000' }],
     });
     render(<Personnel onNext={vi.fn()} onBack={vi.fn()} />);
-    fireEvent.click(screen.getByText('+ Add Role'));
+    fireEvent.click(screen.getByText('+ Add First Role'));
     fireEvent.change(screen.getByLabelText('Current Monthly Salary (TRY)'), { target: { value: '50000' } });
     fireEvent.change(screen.getByLabelText(/PM \(0–1\)/), { target: { value: '1' } });
 

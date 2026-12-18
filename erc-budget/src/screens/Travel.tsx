@@ -334,7 +334,10 @@ export function Travel({ onNext, onBack }: TravelProps) {
           Costs calculated automatically from EU official rates (Annex 2a/2b).
           Select itemized for EU-rate trips or flat amount for pre-agreed costs.
         </p>
-        <button className="btn btn--primary" onClick={openAdd}>+ Add Trip</button>
+        {/* While the list is empty the empty-state card carries the single Add button. */}
+        {(trips.length > 0) && (
+          <button className="btn btn--primary" onClick={openAdd}>+ Add Trip</button>
+        )}
       </div>
       <div className="item-list">
         {trips.length === 0 ? (

@@ -357,7 +357,10 @@ export function Personnel({ onNext, onBack }: PersonnelProps) {
           Add all staff whose salaries will be charged to the grant.
           The application calculates EUR costs and salary inflation automatically.
         </p>
-        <button className="btn btn--primary" onClick={openAdd}>+ Add Role</button>
+        {/* While the list is empty the empty-state card carries the single Add button. */}
+        {(roles.length > 0) && (
+          <button className="btn btn--primary" onClick={openAdd}>+ Add Role</button>
+        )}
       </div>
 
       <div className="item-list">

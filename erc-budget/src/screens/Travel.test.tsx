@@ -72,7 +72,7 @@ describe('Travel — cost preview rate display', () => {
 
     render(<Travel onNext={vi.fn()} onBack={vi.fn()} />);
 
-    fireEvent.click(screen.getByText('+ Add Trip'));
+    fireEvent.click(screen.getByText('+ Add First Trip'));
 
     fireEvent.change(screen.getByLabelText(/Trip Name/), { target: { value: 'Field work India' } });
     fireEvent.change(screen.getByLabelText(/Destination Country/), { target: { value: 'IN' } });
@@ -93,7 +93,7 @@ describe('Travel — cost preview rate display', () => {
 
   it('omits both rate rows while there is no preview result yet', () => {
     render(<Travel onNext={vi.fn()} onBack={vi.fn()} />);
-    fireEvent.click(screen.getByText('+ Add Trip'));
+    fireEvent.click(screen.getByText('+ Add First Trip'));
 
     expect(screen.queryByText('Acc. rate/night')).toBeNull();
     expect(screen.queryByText('Subsistence rate/day')).toBeNull();
