@@ -4,10 +4,13 @@
  */
 
 import { open } from '@tauri-apps/plugin-dialog';
+import { open as openInBrowser } from '@tauri-apps/plugin-shell';
 import { loadProject, getProjectConfig } from '../ipc/commands';
 import { useProjectStore } from '../store/projectStore';
 import { useUpdaterStore } from '../store/updaterStore';
 import type { AppError } from '../types';
+
+const TTO_URL = 'https://tto.ozyegin.edu.tr/';
 
 interface WelcomeProps {
   onNewProject: () => void;
@@ -93,6 +96,17 @@ export function Welcome({ onNewProject }: WelcomeProps) {
           )}
         </div>
       </div>
+
+      <p className="welcome-footer">
+        Developed by the{' '}
+        <a
+          href={TTO_URL}
+          onClick={(e) => { e.preventDefault(); openInBrowser(TTO_URL); }}
+        >
+          OzU TTO
+        </a>{' '}
+        Grants Team
+      </p>
     </div>
   );
 }
