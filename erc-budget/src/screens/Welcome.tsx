@@ -106,6 +106,7 @@ export function Welcome({ onNewProject }: WelcomeProps) {
           OzU TTO
         </a>{' '}
         Grants Team
+        <span className="welcome-footer-sub">Özyeğin University · Technology Transfer Office</span>
       </p>
     </div>
   );

@@ -309,6 +309,7 @@ textarea.form-input { resize: vertical; min-height: 60px; }
 .welcome-footer { position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; text-align: center; font-size: 12px; line-height: 1.7; color: var(--text-muted); }
 .welcome-footer a { color: var(--text-secondary); font-weight: 600; text-decoration: none; border-bottom: 1px solid transparent; }
 .welcome-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.welcome-footer-sub { display: block; font-size: 11px; opacity: 0.85; }
 
 /* ─── Badges ─────────────────────────────────────────────────────────────────── */
 .badge { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; }

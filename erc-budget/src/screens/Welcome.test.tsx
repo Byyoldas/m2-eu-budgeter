@@ -27,7 +27,12 @@ describe('Welcome footer', () => {
     render(<Welcome onNewProject={() => {}} />);
     const footer = document.querySelector('.welcome-footer');
     expect(footer).not.toBeNull();
-    expect(footer!.textContent).toBe('Developed by the OzU TTO Grants Team');
+    expect(footer!.textContent).toBe(
+      'Developed by the OzU TTO Grants TeamÖzyeğin University · Technology Transfer Office',
+    );
+    expect(footer!.querySelector('.welcome-footer-sub')!.textContent).toBe(
+      'Özyeğin University · Technology Transfer Office',
+    );
   });
 
   it('opens the TTO site in the system browser, not the app webview', () => {

@@ -107,7 +107,7 @@ When you first open the app, you see the Welcome screen with two options:
 
 **Open Project** — loads an existing `.ercbudget` file from your computer. The wizard reopens at the Review & Export screen with all your previously entered data.
 
-At the bottom of the window a small credit line, "Developed by the OzU TTO Grants Team", links to the Özyeğin University Technology Transfer Office website (it opens in your web browser).
+At the bottom of the window a small credit line, "Developed by the OzU TTO Grants Team" (with "Özyeğin University · Technology Transfer Office" underneath), links to the Özyeğin University Technology Transfer Office website (it opens in your web browser).
 
 The left panel always shows the wizard steps; the right panel shows the live budget dashboard. Both panels update as you enter data.
 
