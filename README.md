@@ -13,7 +13,7 @@ This repo is a small workspace: the app itself ([`erc-budget/`](erc-budget)) plu
 - Asks for the **funding model** up front: *Lumpsum Funding* (budget organised by Work Package) or *Actual Cost* (total cost per category, no Work Packages — the WP step, selectors and export columns disappear).
 - Takes each personnel salary in **TRY or EUR** (TRY is converted at the project's exchange rate, EUR is used as entered) and projects it year-by-year with compounding inflation, per role; Person-Months are rounded to one decimal before pricing, as on the EU portal.
 - Organizes every cost category by **Work Package** rather than project year: Personnel cost is auto-allocated across Work Packages by month-overlap (a role's Start/End Month range is prorated against each WP's own Start/End Month range); Equipment is tagged to a single WP; Travel, Other Direct Costs, and Subcontracting (entered item by item) can be tagged to one or more WPs, split evenly when more than one applies.
-- Calculates equipment depreciation with the EU eligibility cap (never claims more than the usage-weighted purchase cost).
+- Calculates equipment depreciation with the EU eligibility cap (never claims more than the usage-weighted purchase cost). Travel trips, Equipment, Other Direct Costs and Subcontracting items can be **duplicated**; each list screen shows a single Add button while it is empty.
 - Looks up official EU Annex 2a/2b flight-distance-band, accommodation, and subsistence rates automatically — the user never has to know the rate tables.
 - Computes Category E indirect costs (25% of eligible direct costs) and all project totals live, on every edit.
 - Tracks the €430,000 Certificate on Financial Statements (CFS) threshold and prompts the user when it's crossed.
@@ -85,7 +85,7 @@ cargo test --workspace
 pnpm --filter m2-eu-budgeter test
 ```
 
-235 Rust tests, 152 TypeScript tests, as of v1.13.0.
+237 Rust tests (195 in `erc-core`), 162 TypeScript tests, as of v1.13.4.
 
 `erc-core`'s Rust structs also generate TypeScript bindings via `ts-rs` (checked in CI so they can't drift):
 
@@ -161,4 +161,4 @@ Full module map and conventions: [`docs/developer-guide.md`](docs/developer-guid
 
 ## Status
 
-v1.13.0 — auto-updating, signed macOS builds (local) and Windows builds (GitHub Actions CI, [`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml)); a separate [`ci.yml`](.github/workflows/ci.yml) gates every push/PR on `cargo fmt`/`clippy`/`test --workspace` plus the frontend test suite.
+v1.13.4 — auto-updating, signed macOS builds (local) and Windows builds (GitHub Actions CI, [`.github/workflows/windows-build.yml`](.github/workflows/windows-build.yml)); a separate [`ci.yml`](.github/workflows/ci.yml) gates every push/PR on `cargo fmt`/`clippy`/`test --workspace` plus the frontend test suite.

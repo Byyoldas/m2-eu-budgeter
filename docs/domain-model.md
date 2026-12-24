@@ -7,7 +7,7 @@
 
 ---
 
-> ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
+> ## ⚠ Current Implementation Notes (as of v1.13.4, 2026-12-24)
 >
 > The entities below describe the pre-implementation design. The actual Rust structs (`src-tauri/src/domain/entities.rs`) have diverged in these ways:
 >

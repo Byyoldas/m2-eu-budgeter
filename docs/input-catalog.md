@@ -7,7 +7,7 @@
 
 ---
 
-> ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
+> ## ⚠ Current Implementation Notes (as of v1.13.4, 2026-12-24)
 >
 > - **Group 3 (Work Packages)** now collects a **required Start Month and End Month per WP** in addition to the optional name — no longer "labelling only, does not affect calculations." Work Packages must collectively cover the whole project duration.
 > - **Group 4 (Personnel)**: the "Active project years" multi-select field no longer exists — replaced by a **Start Month / End Month** pair. The "Work Package assignment" input field described for Personnel no longer exists as a user input at all; WP allocation is computed automatically from the role's and every WP's timelines.

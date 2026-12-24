@@ -7,7 +7,7 @@
 
 ---
 
-> ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
+> ## ⚠ Current Implementation Notes (as of v1.13.4, 2026-12-24)
 >
 > CALC-01 through CALC-11 (currency conversion, salary projection, equipment depreciation, flight/accommodation/subsistence lookups) remain algorithmically accurate — those formulas didn't change. The following did:
 >

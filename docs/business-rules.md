@@ -7,7 +7,7 @@
 
 ---
 
-> ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
+> ## ⚠ Current Implementation Notes (as of v1.13.4, 2026-12-24)
 >
 > This document was written before implementation and several of its rules have since been superseded. The most important divergences:
 >

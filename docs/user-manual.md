@@ -7,7 +7,7 @@
 
 ---
 
-> ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
+> ## ⚠ Current Implementation Notes (as of v1.13.4, 2026-12-24)
 >
 > The app is now called **M2-EU Budgeter** (renamed from "ERC Budget Tool"). The step order, dashboard, and CFS/save/export sections of this manual are still accurate. The following field-level details have changed:
 >
@@ -18,7 +18,10 @@
 > - **Step 1 (Project Setup) — Funding Model.** Choose **Actual Cost** or **Lumpsum Funding** (default). *Lumpsum Funding* is the Work-Package-based budget this manual describes. *Actual Cost* has **no Work Packages**: the "Number of Work Packages" box disappears, **Step 3 (Work Packages) is skipped**, and the Work Package pickers vanish from Equipment, Travel, Other Direct Costs, Subcontracting and the CFS dialog; the Review screen and all exports show total costs per category instead of per-WP columns. You can change the model later: switching to Actual Cost folds everything into one budget; switching back to Lumpsum asks you to define the Work Packages again and re-tag your cost items.
 > - **Step 4 (Personnel) — Salary currency.** Next to *Current monthly salary* pick **TRY** or **EUR**. A TRY salary is converted with the exchange rate from Step 2; a **EUR salary is used exactly as typed** (no conversion). You can mix both in one project. Person-Months are rounded to one decimal before the cost is calculated (e.g. 3 months × FTE 0.79 = 2.37 → 2.4), the same way the EU Funding & Tenders Portal does it.
 > - **Step 6 (Travel)**: the preview beside the form now shows the EU **accommodation (€/night)** and **subsistence (€/day)** reference rates for the chosen destination. Each trip has a **Duplicate** button that opens the form pre-filled with a copy of it (nothing is saved until you press Save). "Add Trip" always opens an empty form.
-> - **Step 7 (Other Direct Costs)** items also have a **Duplicate** button.
+> - **Step 7 (Other Direct Costs)** items also have a **Duplicate** button, and so do **Step 5 (Equipment)** items (v1.13.4): it opens the Add form pre-filled, named "… (copy)", so you can change e.g. the Work Package and save it as a new item.
+> - **Add buttons (v1.13.3):** while a list is empty (Personnel, Equipment, Travel, Other Costs, Subcontracting) you see a single **+ Add First …** button in the empty-state box; the **+ Add …** button at the top appears once there is at least one item.
+> - **Welcome screen (v1.13.1–1.13.2):** a credit line at the bottom, "Developed by the OzU TTO Grants Team", links to the Özyeğin University TTO website.
+> - **File extension (v1.13.4):** projects are now saved as **`.budget`** (older `.ercbudget` files still open).
 > - **New step — Subcontracting (Category B)**, after Other Direct Costs. It is optional. Add one item per subcontract with a **name**, **amount (EUR)**, optional **notes** and — in Lumpsum mode — the **Work Package(s)** it serves (the amount is split evenly if you pick more than one). Items can be edited, duplicated and deleted. This replaces the single "total subcontracting amount" box described under Step 8 below, and projects saved with the old single amount open with it converted to one item. Subcontracting is included in the total and the EU contribution but not in the indirect-cost base.
 > - **Section 8 (Exporting)** below describes the original three-sheet export; the current workbook is described in the replacement text there.
 > - **Updates:** when the update popup appears it now also lists **what is new in that version**. The Welcome screen's "Check for Updates" button and the background check behave as described next.

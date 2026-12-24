@@ -8,7 +8,7 @@ This guide describes how to extend the application in the most likely directions
 
 ---
 
-> ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
+> ## ⚠ Current Implementation Notes (as of v1.13.4, 2026-12-24)
 >
 > - **§5 (Adding a New Personnel Role Type) is done** — an "MSc Student" role type was added following exactly this checklist's pattern. Still a good reference for adding another one.
 > - **§1 (Adding a New Cost Category)** has two stale file paths: `src-tauri/src/dto/mod.rs` should read `src-tauri/src/domain/dto.rs`, and `src-tauri/src/persistence/project_file.rs` should read `src-tauri/src/persistence/mod.rs` (there's no submodule split). More substantively, its design contract predates Work-Package-based budgeting — a new category today should be **Work-Package-tagged** (`work_package_ids`, split evenly across multiple selections, following the `OtherDirectCostItem` pattern), not year-tagged, and needs a corresponding entry in `calculation/wp_budget.rs`'s per-WP aggregation. `docs/developer-guide.md` §9 has an updated version of this exact checklist reflecting that.

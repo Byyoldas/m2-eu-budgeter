@@ -7,7 +7,7 @@
 
 ---
 
-> ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
+> ## ⚠ Current Implementation Notes (as of v1.13.4, 2026-12-24)
 >
 > The overall shell, step order (Work Packages already correctly appears before Personnel in this document), and Add/Edit-form interaction pattern described here are still accurate. The following details have changed:
 >

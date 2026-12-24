@@ -1,7 +1,7 @@
 # M2-EU Budgeter — Deployment Guide
 
-**Version:** 1.13.0
-**Date:** 2026-10-12
+**Version:** 1.13.4
+**Date:** 2026-12-24
 **Audience:** Whoever is cutting a release of M2-EU Budgeter
 
 > This describes the **actual release process currently in use** for this project — GitHub Releases, an unsigned macOS build produced locally, and a Windows build produced by GitHub Actions CI, both wired into the Tauri auto-updater. There is **no Apple code signing/notarization and no Windows EV certificate signing** in this project. If your institution later requires either (e.g. for wider public distribution beyond direct download links), treat that as new work, not something this guide already covers — Apple Developer Program enrollment, Windows code-signing certificates, and CI secrets for both would all need to be set up from scratch.
@@ -75,7 +75,9 @@ cp -R "target/release/bundle/macos/M2-EU Budgeter.app" "/Applications/M2-EU Budg
 open "/Applications/M2-EU Budgeter.app"
 ```
 
-**If `bundle_dmg.sh` fails:** a prior interrupted build can leave a DMG disk image mounted, which blocks the next build. Check `hdiutil info` for a stray `/Volumes/dmg.*` mount pointing at this project's `rw.*.dmg`, then `hdiutil detach <disk-identifier> -force` and retry.
+**If `bundle_dmg.sh` fails:** a prior interrupted build can leave a DMG disk image mounted, which blocks the next build. Check `hdiutil info` for a stray `/Volumes/dmg.*` mount pointing at this project's `rw.*.dmg`, then `hdiutil detach <disk-identifier> -force` and retry. The step can also fail once for no visible reason (v1.13.3: `failed to run …/bundle_dmg.sh` with nothing mounted); running `pnpm tauri build` again succeeded. After any failed build, never reuse the `.tar.gz`/`.sig` left in `bundle/macos/` — they are from the previous successful build; only use the files of the run that finished with exit code 0.
+
+**Notes only:** the update prompt reads the `notes` field of `latest.json`. To correct it after publishing, regenerate `latest.json` with the same signatures (`generate-latest-json.mjs --notes …`) and replace the asset with `gh release upload <tag> latest.json --clobber`; edit the GitHub release body separately with `gh release edit <tag> --notes …`.
 
 ---
 

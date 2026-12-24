@@ -1,9 +1,9 @@
 # M2-EU Budgeter — Developer Guide
 
-**Version:** 1.13.0
-**Applies to:** M2-EU Budgeter v1.13.0 (Tauri v2 + Rust + React/TypeScript)
+**Version:** 1.13.4
+**Applies to:** M2-EU Budgeter v1.13.4 (Tauri v2 + Rust + React/TypeScript)
 **Audience:** Engineers maintaining or extending the application
-**Date:** 2026-10-12
+**Date:** 2026-12-24
 
 > This guide describes the application **as it actually exists in the repository today**. Earlier planning documents in this folder (`project-overview.md`, `excel-analysis.md`, `business-rules.md`, `domain-model.md`, `calculation-engine.md`, `input-catalog.md`, `ux-design.md`, `development-plan.md`, `architecture.md`) were written *before* implementation and describe an initial design that has since diverged in a few significant ways — most importantly, cost categories are now organised by **Work Package (WP)** instead of **project year**. See the "Current Implementation Notes" callout near the top of each of those documents for what changed. This guide and `deployment-guide.md` are kept in sync with the code and can be trusted as-is.
 
@@ -87,7 +87,7 @@ erc-budget/
 │   │   ├── BudgetWpBarChart.tsx      # Per-WP bar chart (NOT per-year — renamed from BudgetYearBarChart)
 │   │   ├── BudgetRingChart.tsx
 │   │   ├── WorkPackageGanttChart.tsx
-│   │   ├── RoleCard.tsx / EquipmentCard.tsx / TripCard.tsx   # List-item cards: Edit + Delete (RoleCard, EquipmentCard), Edit + Duplicate + Delete (TripCard); OtherCosts and Subcontracting rows have Duplicate too
+│   │   ├── RoleCard.tsx / EquipmentCard.tsx / TripCard.tsx   # List-item cards: Edit + Delete (RoleCard), Edit + Duplicate + Delete (EquipmentCard, TripCard); OtherCosts and Subcontracting rows have Duplicate too
 │   │   ├── CFSModal.tsx
 │   │   ├── SaveStatus.tsx
 │   │   ├── WarningBanner.tsx
@@ -208,7 +208,7 @@ IPC calls to Rust will fail (no Tauri bridge), so screens depending on backend d
 
 ## 4. Running the Test Suite
 
-**Rust tests (unit + integration, 235 total as of v1.13.0 — 193 in `erc-core`, 30 integration + 4 regression + 8 unit in `erc-budget`):**
+**Rust tests (unit + integration, 237 total as of v1.13.4 — 195 in `erc-core`, 30 integration + 4 regression + 8 unit in `erc-budget`):**
 ```bash
 cargo test --workspace      # from the repository root; covers erc-core and erc-budget/src-tauri
 ```
@@ -219,7 +219,7 @@ cargo test -p erc-core calculation::personnel_cost   # one module's tests
 cargo test -p erc-budget --test integration_test    # only the end-to-end integration tests
 ```
 
-**TypeScript tests (Vitest, 152 total as of v1.13.0):**
+**TypeScript tests (Vitest, 162 total as of v1.13.4):**
 ```bash
 cd erc-budget
 pnpm test                    # single run
@@ -286,7 +286,7 @@ The DTO, enum and error types are **generated from the Rust structs by `ts-rs`**
 
 ### Screens and Edit Forms
 
-Each screen manages its own form state with React Hook Form + a Zod resolver. A screen with an editable list (Personnel, Equipment, Travel, OtherCosts, Subcontracting) follows the same `mode: 'list' | 'add' | 'edit'` pattern: an `openAdd()` resets the form to blank defaults, an `openEdit(item)` resets the form to the item's *current* values, `openDuplicate(item)` (Travel/OtherCosts/Subcontracting) resets the form to the item's values but with `editingId`/`editingTrip` left `null` and mode `'add'` — so submitting creates a new item instead of overwriting the one it was copied from — and `onSubmit` calls either the `add*` or `update*` IPC command depending on whether an item is being edited.
+Project file extensions live in one place, `src/projectFile.ts` (`PROJECT_FILE_EXTENSIONS = ['budget', 'ercbudget']`, `DEFAULT_PROJECT_EXTENSION = 'budget'`): the Welcome screen's Open dialog and the Review screen's Save As dialog both use it, and the Rust side (`unique_project_path`) creates new projects as `.budget`. `erc-core`'s loader never inspects the extension, and auto-save writes `<project file name>.autosave`. Each screen manages its own form state with React Hook Form + a Zod resolver. A screen with an editable list (Personnel, Equipment, Travel, OtherCosts, Subcontracting) follows the same `mode: 'list' | 'add' | 'edit'` pattern: an `openAdd()` resets the form to blank defaults, an `openEdit(item)` resets the form to the item's *current* values, `openDuplicate(item)` (Travel/OtherCosts/Subcontracting) resets the form to the item's values but with `editingId`/`editingTrip` left `null` and mode `'add'` — so submitting creates a new item instead of overwriting the one it was copied from — and `onSubmit` calls either the `add*` or `update*` IPC command depending on whether an item is being edited.
 
 **Important invariant when adding a new editable field:** the backend's `*DetailDto` for that entity must carry every raw input value the add-form collects, not just computed/derived output values — otherwise `openEdit()` has nothing to populate that field with and it silently comes back empty. This exact bug (Equipment/Travel/Personnel edit forms losing previously-entered values) was fixed in v1.6.0 by adding the missing raw fields to `EquipmentItemDetailDto` and `TripDetailDto`.
 
