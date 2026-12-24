@@ -9,7 +9,7 @@
 
 > ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
 >
-> - **Project file extension (v1.13.4):** new projects are saved as **`.budget`**; the original `.ercbudget` is the same JSON format and is still opened and offered in the Save dialog. Loading never inspects the extension. The auto-save sibling is the project file's full name plus `.autosave` (e.g. `x.budget.autosave`, `x.ercbudget.autosave`); the fixed temp-directory file name in §7 is outdated.
+> - **Project file extension (v1.13.4):** new projects are saved as **`.budget`**; the original `.ercbudget` is the same JSON format and is still opened (the Save dialog proposes `.budget`). Loading never inspects the extension. The auto-save sibling is the project file's full name plus `.autosave` (e.g. `x.budget.autosave`, `x.ercbudget.autosave`); the fixed temp-directory file name in §7 is outdated.
 >
 > The layer architecture, data-flow cycle, state management, and persistence sections (§1-3, §6-7) are still accurate. The following have drifted since this was written:
 >

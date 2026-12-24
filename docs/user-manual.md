@@ -361,7 +361,7 @@ If your **Requested EU Contribution exceeds €430,000**, EU grant rules require
 
 **Auto-save** — the application auto-saves your project to a temporary file after every change. If the app closes unexpectedly, your data is not lost.
 
-**Save As** — use **File → Save As** (or the **Save** button on the Review screen) to save a named `.budget` file to your computer. Choose a descriptive name such as `HE-CL4-2026-Budget-v3.budget`. (`.ercbudget`, the name used by earlier versions, is the same format and is still offered in the save dialog.)
+**Save As** — use **File → Save As** (or the **Save** button on the Review screen) to save a named `.budget` file to your computer. Choose a descriptive name such as `HE-CL4-2026-Budget-v3.budget`. (`.ercbudget`, the name used by earlier versions, is the same format. The macOS save dialog only proposes `.budget`; to keep the old name, rename the file afterwards in Finder or Explorer.)
 
 **Open** — use **File → Open** to load any `.budget` or `.ercbudget` file (the two names are the same format; new projects and Save As use `.budget`). Older app versions (v1.13.3 and earlier) cannot pick `.budget` files in their Open dialog — rename the file to `.ercbudget` to open it there. The file format is human-readable JSON, so it can also be opened in any text editor if needed.
 
