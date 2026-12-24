@@ -1,6 +1,6 @@
 [package]
 name = "erc-budget"
-version = "1.13.3"
+version = "1.13.4"
 description = "ERC Consolidator Grant Budget Tool"
 authors = ["ERC Budget Team"]
 edition = "2021"
