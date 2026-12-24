@@ -14,6 +14,8 @@
 > - **§4b (Personnel form)**: "Active project years" (checkboxes) is now a **Start Month / End Month** field pair instead. The "Work Package (optional, multi-select)" field no longer exists on this form — a role's WP breakdown is computed automatically and shown read-only (per-WP cost) rather than picked by the user.
 > - **§5b/§6b/§7c (Equipment/Travel/Other Costs forms)**: any "Project Year" field no longer exists. Work Package is **required** (single-select for Equipment, multi-select for Travel/Other Costs) rather than optional.
 > - **§8a (Budget Summary Table)**: the columns are now **one per Work Package**, not one per project year — "Year 1 … Year 5" should read "WP1 … WPn". Equipment is no longer a special-cased "project total, not split" row; every category (including Equipment) now has a real per-WP breakdown, since WP is now load-bearing rather than informational.
+> - **Equipment cards have a Duplicate button** (like Travel, Other Costs and Subcontracting): it opens the Add form pre-filled from the item, name suffixed " (copy)".
+> - **Project file extensions:** new projects and Save As default to `.budget`; the Open and Save dialogs accept both `.budget` and the original `.ercbudget` (same JSON format). Auto-save writes `<file name>.autosave` next to the project file (e.g. `x.budget.autosave`).
 > - **One Add button per list screen:** on Personnel, Equipment, Travel, Other Costs and Subcontracting, an empty list shows only the empty-state card's "+ Add First …" button; the header "+ Add …" button appears once the list has at least one item.
 > - **Welcome screen credit line:** a small footer pinned to the bottom of the window (outside the centred card) reads "Developed by the OzU TTO Grants Team" with a smaller second line "Özyeğin University · Technology Transfer Office"; "OzU TTO" links to https://tto.ozyegin.edu.tr/ and opens in the system browser.
 > - **New, not described anywhere in this document**: a "Check for Updates" control on the Welcome screen (Screen 0), and an in-app "Update Available" modal that can appear on any screen (background-checked on launch).
@@ -221,7 +223,7 @@ The user may navigate non-linearly. The right panel always reflects the current 
 
 **Interactions:**
 - "Start New Budget" → navigates to Step 1 (Project Setup) and opens the split-panel shell
-- "Open existing project file" → file picker for a saved `.ercbudget` project file
+- "Open existing project file" → file picker for a saved `.budget` (or `.ercbudget`) project file
 
 **Empty state:** This screen is itself the empty state for the application.
 

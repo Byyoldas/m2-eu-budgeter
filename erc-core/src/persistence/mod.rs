@@ -1,6 +1,8 @@
-//! Persistence Layer — file I/O for .ercbudget project files.
+//! Persistence Layer — file I/O for .budget / .ercbudget project files.
 //!
-//! Projects are stored as UTF-8 JSON files with a `.ercbudget` extension.
+//! Projects are stored as UTF-8 JSON files with a `.budget` extension (the
+//! original name, `.ercbudget`, is the very same format and is still read):
+//! loading never inspects the extension, only the dialogs in the UI filter on it.
 //! All Decimal values are serialised as strings within the domain entities.
 //!
 //! Format versioning: the `format_version` field enables future migrations
@@ -134,14 +136,19 @@ fn migrate_legacy_subcontracting(raw_json: &str, project: &mut Project) {
 }
 
 /// Auto-save to a temporary file (called after every mutation).
-/// The temp path is a sibling of the project file with `.autosave` extension,
-/// or falls back to the system temp directory.
+/// The temp path is a sibling of the project file — its full name plus
+/// `.autosave` (`x.budget` → `x.budget.autosave`, `x.ercbudget` →
+/// `x.ercbudget.autosave`) — or falls back to the system temp directory.
 pub fn auto_save(project: &Project, project_path: Option<&Path>) -> Result<(), AppError> {
     let auto_path = match project_path {
-        Some(p) => p.with_extension("ercbudget.autosave"),
+        Some(p) => {
+            let mut name = p.as_os_str().to_owned();
+            name.push(".autosave");
+            std::path::PathBuf::from(name)
+        }
         None => {
             let mut temp = std::env::temp_dir();
-            temp.push(format!("erc-budget-autosave-{}.ercbudget", project.id));
+            temp.push(format!("erc-budget-autosave-{}.budget", project.id));
             temp
         }
     };
@@ -307,6 +314,21 @@ mod tests {
     }
 
     #[test]
+    fn test_project_file_loads_regardless_of_extension() {
+        // The loader never looks at the extension: `.budget` (new name) and
+        // `.ercbudget` (original) files are the same JSON format.
+        let project = make_project();
+        let legacy = temp_path("ext-legacy");
+        let renamed = legacy.with_extension("budget");
+        save_project(&project, &legacy).unwrap();
+        std::fs::copy(&legacy, &renamed).unwrap();
+        let reloaded = load_project(&renamed).unwrap();
+        std::fs::remove_file(&legacy).ok();
+        std::fs::remove_file(&renamed).ok();
+        assert_eq!(project.id, reloaded.id);
+    }
+
+    #[test]
     fn test_save_project_preserves_created_at_on_resave() {
         let project = make_project();
         let path = temp_path("preserve-created-at");
@@ -326,6 +348,18 @@ mod tests {
         let project = make_project();
         let path = temp_path("autosave-base");
         let autosave_path = path.with_extension("ercbudget.autosave");
+        std::fs::remove_file(&autosave_path).ok();
+
+        auto_save(&project, Some(&path)).unwrap();
+        assert!(autosave_path.exists());
+        std::fs::remove_file(&autosave_path).ok();
+    }
+
+    #[test]
+    fn test_auto_save_sibling_follows_the_project_files_extension() {
+        let project = make_project();
+        let path = temp_path("autosave-budget").with_extension("budget");
+        let autosave_path = path.with_extension("budget.autosave");
         std::fs::remove_file(&autosave_path).ok();
 
         auto_save(&project, Some(&path)).unwrap();

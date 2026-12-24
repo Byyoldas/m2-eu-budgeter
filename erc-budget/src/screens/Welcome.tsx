@@ -8,6 +8,7 @@ import { open as openInBrowser } from '@tauri-apps/plugin-shell';
 import { loadProject, getProjectConfig } from '../ipc/commands';
 import { useProjectStore } from '../store/projectStore';
 import { useUpdaterStore } from '../store/updaterStore';
+import { PROJECT_FILE_EXTENSIONS } from '../projectFile';
 import type { AppError } from '../types';
 
 const TTO_URL = 'https://tto.ozyegin.edu.tr/';
@@ -33,7 +34,7 @@ export function Welcome({ onNewProject }: WelcomeProps) {
     try {
       const path = await open({
         multiple: false,
-        filters: [{ name: 'M2-EU Budgeter File', extensions: ['ercbudget'] }],
+        filters: [{ name: 'M2-EU Budgeter File', extensions: PROJECT_FILE_EXTENSIONS }],
       });
       if (!path || typeof path !== 'string') return;
 
@@ -72,7 +73,7 @@ export function Welcome({ onNewProject }: WelcomeProps) {
         </div>
 
         <p className="welcome-hint">
-          .ercbudget files are saved locally on your computer.<br />
+          .budget files are saved locally on your computer.<br />
           Your data never leaves this device.
         </p>
 

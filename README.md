@@ -18,7 +18,7 @@ This repo is a small workspace: the app itself ([`erc-budget/`](erc-budget)) plu
 - Computes Category E indirect costs (25% of eligible direct costs) and all project totals live, on every edit.
 - Tracks the €430,000 Certificate on Financial Statements (CFS) threshold and prompts the user when it's crossed.
 - Renders a Gantt-style Work Package timeline chart, embedded in the exported Excel workbook.
-- Saves/loads projects as human-readable `.ercbudget` JSON files, with auto-save.
+- Saves/loads projects as human-readable `.budget` JSON files (the original `.ercbudget` name is still opened), with auto-save.
 - Exports a formatted Excel workbook (live, sheet-to-sheet linked formulas — including the Budget Summary's per-WP cells — not static values; Actual Cost exports include a Total PM column), a print-ready PDF summary, and a flat CSV.
 - Checks for updates automatically on launch (and on demand from the Welcome screen); the update prompt shows what changed, and signed releases install in place via Tauri's updater.
 - Runs fully offline — all EU rate tables are compiled into the binary.
@@ -36,7 +36,7 @@ See [`docs/business-rules.md`](docs/business-rules.md) for the business rules an
 | Frontend | TypeScript 5, React 18, Zustand, React Hook Form + Zod, Recharts, Radix UI |
 | Decimal arithmetic | `rust_decimal` — exact decimal math, no floating-point rounding on money |
 | Export | ExcelJS (formula-linked `.xlsx`), `window.print()` with a print stylesheet (PDF), flat CSV |
-| Persistence | JSON (`.ercbudget` files), rate tables embedded via `include_str!` |
+| Persistence | JSON (`.budget` files; legacy `.ercbudget` still read), rate tables embedded via `include_str!` |
 | Auto-update | `tauri-plugin-updater`, minisign-signed releases published to GitHub Releases |
 
 Full architecture write-up: [`docs/architecture-final.md`](docs/architecture-final.md).
@@ -154,7 +154,7 @@ Full module map and conventions: [`docs/developer-guide.md`](docs/developer-guid
 
 ## Related projects
 
-- **[ERC Execution](https://github.com/Byyoldas/erc-execution)** — a companion desktop app that reads a `.ercbudget` file produced here and adds day-to-day project-execution tracking on top of it (deliverables, milestones, risk register, actuals vs. planned). Shares its domain model and calculation logic with this app via `erc-core`, but never modifies a planned budget.
+- **[ERC Execution](https://github.com/Byyoldas/erc-execution)** — a companion desktop app that reads a project file produced here and adds day-to-day project-execution tracking on top of it (deliverables, milestones, risk register, actuals vs. planned). Shares its domain model and calculation logic with this app via `erc-core`, but never modifies a planned budget.
 - **[erc-core](https://github.com/Byyoldas/erc-core)** — the standalone mirror of this repo's `erc-core/`, published so `erc-execution` can depend on it without needing this monorepo to exist. This repo keeps its own copy of `erc-core/` and doesn't depend on the standalone one.
 
 ---

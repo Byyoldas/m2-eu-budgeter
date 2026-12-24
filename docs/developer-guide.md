@@ -149,7 +149,7 @@ erc-budget/
 │   │   ├── validation/               # ⚠ shim over erc-core
 │   │   │   └── mod.rs                # All field/entity validators; ValidationErrors/FieldError
 │   │   ├── persistence/              # ⚠ shim over erc-core
-│   │   │   └── mod.rs                # .ercbudget file I/O (JSON, format_version'd) + auto-save
+│   │   │   └── mod.rs                # .ercbudget / .budget file I/O (JSON, format_version'd; extension-agnostic) + auto-save
 │   │   └── error.rs                  # ⚠ shim — AppError lives in erc-core
 │   ├── capabilities/
 │   │   └── default.json              # Tauri v2 ACL — dialog/shell/updater/process/fs permissions

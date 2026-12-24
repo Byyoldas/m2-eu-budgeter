@@ -18,7 +18,7 @@ use std::sync::Mutex;
 pub struct AppState {
     /// The currently open project. None until the user creates or loads one.
     pub project: Mutex<Option<Project>>,
-    /// File-system path of the currently open .ercbudget file.
+    /// File-system path of the currently open .budget (or legacy .ercbudget) file.
     pub project_path: Mutex<Option<std::path::PathBuf>>,
     /// EU travel rate tables loaded at startup. Read-only for the lifetime of the app.
     pub rate_data: RateData,

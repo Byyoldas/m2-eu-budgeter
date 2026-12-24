@@ -85,6 +85,20 @@ export function Equipment({ onNext, onBack }: EquipmentProps) {
 
   const openAdd = () => { reset(blankDefaults); setEditingItem(null); setPreviewResult(null); setMode('add'); };
 
+  const openDuplicate = (item: EquipmentItemDetailDto) => {
+    reset({
+      name: `${item.name} (copy)`,
+      purchase_cost_eur: item.purchase_cost_eur,
+      useful_lifetime_months: item.useful_lifetime_months,
+      grant_usage_pct: item.grant_usage_pct,
+      grant_usage_months: item.grant_usage_months,
+      work_package_id: item.work_package_id,
+    });
+    setEditingItem(null);
+    setPreviewResult(null);
+    setMode('add');
+  };
+
   const openEdit = (item: EquipmentItemDetailDto) => {
     setEditingItem(item);
     reset({
@@ -229,7 +243,7 @@ export function Equipment({ onNext, onBack }: EquipmentProps) {
             action={{ label: '+ Add First Item', onClick: openAdd }} />
         ) : (
           items.map((item) => (
-            <EquipmentCard key={item.id} item={item} onEdit={openEdit} onDelete={handleDelete} />
+            <EquipmentCard key={item.id} item={item} onEdit={openEdit} onDuplicate={openDuplicate} onDelete={handleDelete} />
           ))
         )}
       </div>

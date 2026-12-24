@@ -12,6 +12,7 @@ import { BudgetRingChart } from '../components/BudgetRingChart';
 import { exportToExcel } from '../export/excelExporter';
 import { exportToCsv } from '../export/csvExporter';
 import type { AppError } from '../types';
+import { PROJECT_FILE_EXTENSIONS, DEFAULT_PROJECT_EXTENSION } from '../projectFile';
 
 interface ReviewExportProps {
   onBack: () => void;
@@ -39,8 +40,8 @@ export function ReviewExport({ onBack }: ReviewExportProps) {
   const handleSaveAs = async () => {
     try {
       const path = await save({
-        filters: [{ name: 'M2-EU Budgeter File', extensions: ['ercbudget'] }],
-        defaultPath: `${projectConfig?.project_title ?? 'm2-eu-budgeter'}.ercbudget`,
+        filters: [{ name: 'M2-EU Budgeter File', extensions: PROJECT_FILE_EXTENSIONS }],
+        defaultPath: `${projectConfig?.project_title ?? 'm2-eu-budgeter'}.${DEFAULT_PROJECT_EXTENSION}`,
       });
       if (!path) return;
       await saveProjectAs(path);

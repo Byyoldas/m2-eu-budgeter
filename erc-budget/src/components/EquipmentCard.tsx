@@ -7,6 +7,7 @@ import type { EquipmentItemDetailDto } from '../types';
 interface EquipmentCardProps {
   item: EquipmentItemDetailDto;
   onEdit: (item: EquipmentItemDetailDto) => void;
+  onDuplicate: (item: EquipmentItemDetailDto) => void;
   onDelete: (id: string) => void;
 }
 
@@ -15,7 +16,7 @@ function fmt(v: string): string {
   return isNaN(n) ? '€ 0.00' : `€ ${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export function EquipmentCard({ item, onEdit, onDelete }: EquipmentCardProps) {
+export function EquipmentCard({ item, onEdit, onDuplicate, onDelete }: EquipmentCardProps) {
   return (
     <div className="item-card">
       <div className="item-card-header">
@@ -38,6 +39,7 @@ export function EquipmentCard({ item, onEdit, onDelete }: EquipmentCardProps) {
         </div>
         <div className="item-card-actions">
           <button className="btn btn--sm btn--ghost" onClick={() => onEdit(item)}>Edit</button>
+          <button className="btn btn--sm btn--ghost" onClick={() => onDuplicate(item)}>Duplicate</button>
           <button className="btn btn--sm btn--danger" onClick={() => onDelete(item.id)}>Delete</button>
         </div>
       </div>

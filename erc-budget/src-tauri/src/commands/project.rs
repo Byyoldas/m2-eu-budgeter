@@ -31,13 +31,13 @@ fn sanitize_filename(title: &str) -> String {
     }
 }
 
-/// Find a non-colliding `.ercbudget` path in `dir` for `base_name`,
+/// Find a non-colliding `.budget` path in `dir` for `base_name`,
 /// appending " (2)", " (3)", etc. the way Finder/Explorer do.
 fn unique_project_path(dir: &Path, base_name: &str) -> PathBuf {
-    let mut candidate = dir.join(format!("{base_name}.ercbudget"));
+    let mut candidate = dir.join(format!("{base_name}.budget"));
     let mut n = 2;
     while candidate.exists() {
-        candidate = dir.join(format!("{base_name} ({n}).ercbudget"));
+        candidate = dir.join(format!("{base_name} ({n}).budget"));
         n += 1;
     }
     candidate
@@ -142,7 +142,7 @@ pub fn update_project_config(
     Ok(summary)
 }
 
-/// Load a project from a .ercbudget file.
+/// Load a project from a .budget (or legacy .ercbudget) file.
 #[tauri::command]
 pub fn load_project(
     state: State<'_, AppState>,
@@ -304,18 +304,18 @@ mod default_path_tests {
     fn unique_project_path_uses_plain_name_when_free() {
         let dir = temp_dir("free");
         let path = unique_project_path(&dir, "My Project");
-        assert_eq!(path, dir.join("My Project.ercbudget"));
+        assert_eq!(path, dir.join("My Project.budget"));
         std::fs::remove_dir_all(&dir).ok();
     }
 
     #[test]
     fn unique_project_path_appends_counter_on_collision() {
         let dir = temp_dir("collision");
-        std::fs::write(dir.join("My Project.ercbudget"), "x").unwrap();
-        std::fs::write(dir.join("My Project (2).ercbudget"), "x").unwrap();
+        std::fs::write(dir.join("My Project.budget"), "x").unwrap();
+        std::fs::write(dir.join("My Project (2).budget"), "x").unwrap();
 
         let path = unique_project_path(&dir, "My Project");
-        assert_eq!(path, dir.join("My Project (3).ercbudget"));
+        assert_eq!(path, dir.join("My Project (3).budget"));
         std::fs::remove_dir_all(&dir).ok();
     }
 

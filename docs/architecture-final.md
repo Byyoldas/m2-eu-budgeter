@@ -9,6 +9,8 @@
 
 > ## ⚠ Current Implementation Notes (as of v1.13.0, 2026-10-12)
 >
+> - **Project file extension (v1.13.4):** new projects are saved as **`.budget`**; the original `.ercbudget` is the same JSON format and is still opened and offered in the Save dialog. Loading never inspects the extension. The auto-save sibling is the project file's full name plus `.autosave` (e.g. `x.budget.autosave`, `x.ercbudget.autosave`); the fixed temp-directory file name in §7 is outdated.
+>
 > The layer architecture, data-flow cycle, state management, and persistence sections (§1-3, §6-7) are still accurate. The following have drifted since this was written:
 >
 > - **Workspace split (the biggest structural change since v1.6.0).** The repo is a Cargo workspace: **`erc-core/`** holds the domain entities and DTOs, calculation engine, validators, persistence (including legacy-file migration), bundled EU rate tables and `AppError`; **`erc-budget/src-tauri/`** keeps only the Tauri shell and the IPC command handlers (`commands/`), with thin `pub use erc_core::...` re-export shims where the old modules used to be. `erc-core` is also consumed by the companion ERC Execution app, so it must never depend on the Tauri crate. Everywhere this document says `src-tauri/src/{domain,calculation,validation,persistence}`, read `erc-core/src/...`. The TypeScript DTO types are no longer hand-written: `ts-rs` generates them into `erc-core/bindings/` (`cargo test -p erc-core --features ts-rs`, committed).

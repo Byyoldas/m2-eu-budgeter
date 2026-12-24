@@ -14,7 +14,7 @@ It replaces a hand-built Excel workbook that was error-prone (hardcoded rates du
 - Computes Category E indirect costs (25% of eligible direct costs) and all project totals live, on every edit.
 - Tracks the €430,000 Certificate on Financial Statements (CFS) threshold and prompts the user when it's crossed.
 - Assigns each Work Package a start/end year and renders a Gantt-style timeline chart.
-- Saves/loads projects as human-readable `.ercbudget` JSON files, with auto-save.
+- Saves/loads projects as human-readable `.budget` JSON files (the original `.ercbudget` name is still opened), with auto-save.
 - Exports a formatted Excel workbook (Overview, Budget by Year, Detail, Other Direct Costs sheets), a one-page PDF summary, and a flat CSV.
 - Runs fully offline — all EU rate tables are compiled into the binary.
 
@@ -31,7 +31,7 @@ See [`docs/business-rules.md`](docs/business-rules.md) for the 23 business rules
 | Frontend | TypeScript 5, React 18, Zustand, React Hook Form + Zod, Recharts, Radix UI |
 | Decimal arithmetic | `rust_decimal` — exact decimal math, no floating-point rounding on money |
 | Export | ExcelJS, `@react-pdf/renderer` |
-| Persistence | JSON (`.ercbudget` files), rate tables embedded via `include_str!` |
+| Persistence | JSON (`.budget` files; legacy `.ercbudget` still read), rate tables embedded via `include_str!` |
 
 Full architecture write-up: [`docs/architecture-final.md`](docs/architecture-final.md).
 

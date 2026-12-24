@@ -105,7 +105,7 @@ When you first open the app, you see the Welcome screen with two options:
 
 **New Project** — starts a fresh budget from scratch. The wizard opens at Step 1 (Project Setup).
 
-**Open Project** — loads an existing `.ercbudget` file from your computer. The wizard reopens at the Review & Export screen with all your previously entered data.
+**Open Project** — loads an existing project file from your computer. Both file names are accepted: `.budget` and the original `.ercbudget` (same format; a file can be renamed from one to the other). The wizard reopens at the Review & Export screen with all your previously entered data.
 
 At the bottom of the window a small credit line, "Developed by the OzU TTO Grants Team" (with "Özyeğin University · Technology Transfer Office" underneath), links to the Özyeğin University Technology Transfer Office website (it opens in your web browser).
 
@@ -361,11 +361,11 @@ If your **Requested EU Contribution exceeds €430,000**, EU grant rules require
 
 **Auto-save** — the application auto-saves your project to a temporary file after every change. If the app closes unexpectedly, your data is not lost.
 
-**Save As** — use **File → Save As** (or the **Save** button on the Review screen) to save a named `.ercbudget` file to your computer. Choose a descriptive name such as `ERC-CoG-2025-Budget-v3.ercbudget`.
+**Save As** — use **File → Save As** (or the **Save** button on the Review screen) to save a named `.budget` file to your computer. Choose a descriptive name such as `HE-CL4-2026-Budget-v3.budget`. (`.ercbudget`, the name used by earlier versions, is the same format and is still offered in the save dialog.)
 
-**Open** — use **File → Open** to load any `.ercbudget` file. The file format is human-readable JSON, so it can also be opened in any text editor if needed.
+**Open** — use **File → Open** to load any `.budget` or `.ercbudget` file (the two names are the same format; new projects and Save As use `.budget`). Older app versions (v1.13.3 and earlier) cannot pick `.budget` files in their Open dialog — rename the file to `.ercbudget` to open it there. The file format is human-readable JSON, so it can also be opened in any text editor if needed.
 
-**Where to keep your file** — treat the `.ercbudget` file like any other document. Back it up using your institution's file storage or cloud drive. The file is self-contained: it includes all cost entries and budget settings.
+**Where to keep your file** — treat the `.budget` file like any other document. Back it up using your institution's file storage or cloud drive. The file is self-contained: it includes all cost entries and budget settings.
 
 ---
 
@@ -425,4 +425,4 @@ In Actual Cost mode all three exports leave out the Work Package columns. All th
 
 **Export early and often.** Generate a draft Excel file after completing Personnel and again after completing Travel. Share with your co-PI or grants officer for a review before the budget is final.
 
-**Back up your `.ercbudget` file.** The auto-save is a safety net, not a backup. Copy your file to a shared drive after each session.
+**Back up your `.budget` file.** The auto-save is a safety net, not a backup. Copy your file to a shared drive after each session.
